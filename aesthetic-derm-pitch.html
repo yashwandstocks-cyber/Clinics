@@ -1,0 +1,1398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reelcraft Studio — Aesthetic Dermatology Content Proposal</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=Playfair+Display:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FAF8F4;
+    --warm-white: #FFFEF9;
+    --blush: #F2E8E2;
+    --rose: #C9897A;
+    --rose-deep: #A86757;
+    --sand: #E8DDD4;
+    --taupe: #B4A39A;
+    --charcoal: #2C2420;
+    --charcoal-light: #4A3E3A;
+    --gold: #C4A882;
+    --gold-light: #E8D5B8;
+    --ink: #1A1614;
+    --text-body: #3D3330;
+    --text-muted: #7A6E6B;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text-body);
+    overflow-x: hidden;
+  }
+
+  /* SLIDE SYSTEM */
+  .slide {
+    min-height: 100vh;
+    width: 100%;
+    padding: 60px 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .slide-number {
+    position: absolute;
+    top: 36px;
+    right: 60px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    color: var(--taupe);
+    letter-spacing: 3px;
+  }
+
+  .brand-mark {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 4px;
+    color: var(--taupe);
+    text-transform: uppercase;
+    position: absolute;
+    top: 36px;
+    left: 60px;
+  }
+
+  /* DECORATIVE ELEMENTS */
+  .line-h {
+    width: 60px;
+    height: 1px;
+    background: var(--rose);
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 16px;
+  }
+  .line-h-gold {
+    background: var(--gold);
+  }
+
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--sand), transparent);
+    margin: 40px 0;
+  }
+
+  /* ===== SLIDE 1: COVER ===== */
+  .slide-cover {
+    background: var(--warm-white);
+    align-items: center;
+    text-align: center;
+  }
+  .slide-cover::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background:
+      radial-gradient(ellipse 60% 40% at 20% 20%, rgba(201,137,122,0.07) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 50% at 80% 80%, rgba(196,168,130,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 60% at 60% 10%, rgba(232,213,184,0.08) 0%, transparent 50%);
+    pointer-events: none;
+  }
+  .cover-eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 6px;
+    color: var(--rose);
+    text-transform: uppercase;
+    margin-bottom: 32px;
+    animation: fadeUp 0.8s ease both;
+  }
+  .cover-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(52px, 7vw, 88px);
+    font-weight: 300;
+    line-height: 1.05;
+    color: var(--charcoal);
+    letter-spacing: -1px;
+    margin-bottom: 12px;
+    animation: fadeUp 0.8s 0.15s ease both;
+  }
+  .cover-title em {
+    font-style: italic;
+    color: var(--rose-deep);
+    font-weight: 400;
+  }
+  .cover-subtitle {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+    margin-bottom: 56px;
+    animation: fadeUp 0.8s 0.25s ease both;
+  }
+  .cover-meta {
+    display: flex;
+    gap: 48px;
+    justify-content: center;
+    align-items: center;
+    animation: fadeUp 0.8s 0.4s ease both;
+  }
+  .cover-meta-item {
+    text-align: center;
+  }
+  .cover-meta-item span {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--taupe);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .cover-meta-item strong {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--charcoal);
+  }
+  .cover-dot {
+    width: 4px; height: 4px;
+    border-radius: 50%;
+    background: var(--sand);
+  }
+  .cover-badge {
+    display: inline-block;
+    border: 1px solid var(--sand);
+    padding: 10px 24px;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--taupe);
+    text-transform: uppercase;
+    margin-top: 48px;
+    animation: fadeUp 0.8s 0.5s ease both;
+  }
+
+  /* ===== SLIDE 2: PROBLEM ===== */
+  .slide-problem {
+    background: var(--charcoal);
+  }
+  .slide-problem .brand-mark,
+  .slide-problem .slide-number { color: rgba(255,255,255,0.3); }
+
+  .problem-label {
+    font-size: 11px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+  }
+  .problem-label::before {
+    content: '';
+    display: inline-block;
+    width: 30px;
+    height: 1px;
+    background: var(--rose);
+    margin-right: 16px;
+  }
+  .problem-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 5vw, 60px);
+    font-weight: 300;
+    color: #FAF8F4;
+    line-height: 1.15;
+    max-width: 700px;
+    margin-bottom: 56px;
+  }
+  .problem-heading em {
+    font-style: italic;
+    color: var(--rose);
+  }
+  .problem-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .problem-item {
+    padding: 32px 28px;
+    background: var(--charcoal);
+  }
+  .problem-item-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px;
+    font-weight: 300;
+    color: rgba(201,137,122,0.25);
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+  .problem-item-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: rgba(250,248,244,0.9);
+    margin-bottom: 10px;
+    letter-spacing: 0.5px;
+  }
+  .problem-item-desc {
+    font-size: 13px;
+    font-weight: 300;
+    color: rgba(250,248,244,0.45);
+    line-height: 1.65;
+  }
+
+  /* ===== SLIDE 3: SOLUTION ===== */
+  .slide-solution {
+    background: var(--warm-white);
+  }
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .section-label::before {
+    content: '';
+    display: inline-block;
+    width: 30px;
+    height: 1px;
+    background: var(--rose);
+  }
+  .section-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(34px, 4.5vw, 56px);
+    font-weight: 300;
+    color: var(--charcoal);
+    line-height: 1.15;
+    margin-bottom: 48px;
+    max-width: 680px;
+  }
+  .section-heading em {
+    font-style: italic;
+    color: var(--rose-deep);
+  }
+  .solution-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: start;
+  }
+  .solution-left p {
+    font-size: 15px;
+    font-weight: 300;
+    line-height: 1.8;
+    color: var(--text-body);
+    margin-bottom: 20px;
+  }
+  .solution-right {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .solution-card {
+    border: 1px solid var(--sand);
+    padding: 24px 28px;
+    background: var(--blush);
+    position: relative;
+  }
+  .solution-card-icon {
+    font-size: 20px;
+    margin-bottom: 12px;
+  }
+  .solution-card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--charcoal);
+    margin-bottom: 8px;
+  }
+  .solution-card-desc {
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--text-muted);
+    line-height: 1.65;
+  }
+  .creator-profile {
+    margin-top: 32px;
+    padding: 24px 28px;
+    border-left: 3px solid var(--rose);
+    background: var(--blush);
+  }
+  .creator-profile-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--taupe);
+    margin-bottom: 10px;
+  }
+  .creator-profile-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    font-weight: 400;
+    color: var(--charcoal);
+    margin-bottom: 6px;
+  }
+  .creator-profile-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  /* ===== SLIDE 4: HOW IT WORKS ===== */
+  .slide-workflow {
+    background: var(--blush);
+  }
+  .workflow-steps {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0;
+    margin-top: 48px;
+    position: relative;
+  }
+  .workflow-steps::before {
+    content: '';
+    position: absolute;
+    top: 28px;
+    left: 10%;
+    right: 10%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--rose), var(--gold), var(--rose), transparent);
+  }
+  .workflow-step {
+    text-align: center;
+    padding: 0 12px;
+    position: relative;
+  }
+  .step-circle {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    border: 1px solid var(--rose);
+    background: var(--warm-white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--rose-deep);
+    position: relative;
+    z-index: 1;
+  }
+  .step-title {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--charcoal);
+    margin-bottom: 8px;
+    letter-spacing: 0.5px;
+  }
+  .step-desc {
+    font-size: 11px;
+    font-weight: 300;
+    color: var(--text-muted);
+    line-height: 1.65;
+  }
+  .workflow-promise {
+    margin-top: 52px;
+    padding: 28px 36px;
+    background: var(--charcoal);
+    color: var(--cream);
+    text-align: center;
+  }
+  .workflow-promise p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.5;
+  }
+  .workflow-promise strong {
+    color: var(--rose);
+    font-style: normal;
+    font-weight: 400;
+  }
+
+  /* ===== SLIDE 5: CONTENT IDEAS ===== */
+  .slide-content {
+    background: var(--warm-white);
+  }
+  .content-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 40px;
+  }
+  .content-card {
+    border: 1px solid var(--sand);
+    padding: 28px 24px;
+    background: var(--cream);
+    position: relative;
+    transition: transform 0.2s;
+  }
+  .content-tag {
+    display: inline-block;
+    background: var(--blush);
+    border: 1px solid var(--sand);
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--rose-deep);
+    padding: 5px 12px;
+    margin-bottom: 16px;
+  }
+  .content-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--charcoal);
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+  .content-hook {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--rose-deep);
+    font-style: italic;
+    margin-bottom: 12px;
+  }
+  .content-desc {
+    font-size: 12px;
+    font-weight: 300;
+    color: var(--text-muted);
+    line-height: 1.65;
+  }
+  .content-pills {
+    margin-top: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .pill {
+    font-size: 10px;
+    padding: 3px 10px;
+    border: 1px solid var(--sand);
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+  }
+
+  /* ===== SLIDE 6: PACKAGES ===== */
+  .slide-packages {
+    background: var(--charcoal);
+    padding: 60px 80px;
+  }
+  .slide-packages .brand-mark,
+  .slide-packages .slide-number { color: rgba(255,255,255,0.25); }
+  .slide-packages .section-label { color: var(--gold); }
+  .slide-packages .section-label::before { background: var(--gold); }
+  .slide-packages .section-heading { color: var(--cream); }
+  .slide-packages .section-heading em { color: var(--gold); }
+
+  .packages-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 40px;
+  }
+  .pkg-card {
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 36px 28px;
+    position: relative;
+    background: rgba(255,255,255,0.03);
+  }
+  .pkg-card.featured {
+    border-color: var(--rose);
+    background: rgba(201,137,122,0.06);
+  }
+  .pkg-card.featured::before {
+    content: 'MOST POPULAR';
+    position: absolute;
+    top: -1px;
+    left: 28px;
+    right: 28px;
+    background: var(--rose);
+    color: white;
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-align: center;
+    padding: 6px;
+  }
+  .pkg-badge {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--taupe);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 5px 12px;
+    margin-bottom: 20px;
+  }
+  .pkg-card.featured .pkg-badge {
+    color: var(--rose);
+    border-color: rgba(201,137,122,0.3);
+  }
+  .pkg-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 300;
+    color: var(--cream);
+    margin-bottom: 8px;
+  }
+  .pkg-tagline {
+    font-size: 12px;
+    color: rgba(250,248,244,0.4);
+    font-style: italic;
+    margin-bottom: 24px;
+  }
+  .pkg-price {
+    margin-bottom: 24px;
+  }
+  .pkg-price-main {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 40px;
+    font-weight: 400;
+    color: var(--cream);
+    line-height: 1;
+  }
+  .pkg-price-main .currency {
+    font-size: 22px;
+    vertical-align: top;
+    margin-top: 8px;
+    display: inline-block;
+    color: var(--taupe);
+  }
+  .pkg-price-period {
+    font-size: 12px;
+    color: var(--taupe);
+    margin-top: 4px;
+  }
+  .pkg-divider {
+    width: 100%;
+    height: 1px;
+    background: rgba(255,255,255,0.08);
+    margin: 20px 0;
+  }
+  .pkg-feature {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .pkg-feature-dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--rose);
+    margin-top: 6px;
+    flex-shrink: 0;
+  }
+  .pkg-card.featured .pkg-feature-dot { background: var(--rose); }
+  .pkg-card:not(.featured) .pkg-feature-dot { background: var(--gold); }
+  .pkg-feature-text {
+    font-size: 12px;
+    font-weight: 300;
+    color: rgba(250,248,244,0.65);
+    line-height: 1.6;
+  }
+  .pkg-highlight {
+    color: rgba(250,248,244,0.9);
+    font-weight: 400;
+  }
+  .per-reel-note {
+    margin-top: 32px;
+    padding: 18px 24px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    text-align: center;
+  }
+  .per-reel-note p {
+    font-size: 12px;
+    color: rgba(250,248,244,0.4);
+  }
+  .per-reel-note strong {
+    color: var(--gold);
+  }
+
+  /* ===== SLIDE 7: WHAT WE DON'T DO ===== */
+  .slide-promise {
+    background: var(--blush);
+  }
+  .promise-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-top: 48px;
+    align-items: start;
+  }
+  .promise-col-title {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--taupe);
+    margin-bottom: 24px;
+  }
+  .promise-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--sand);
+  }
+  .promise-item:last-child {
+    border-bottom: none;
+  }
+  .promise-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+  .promise-icon.yes { background: rgba(201,137,122,0.15); color: var(--rose-deep); }
+  .promise-icon.no { background: rgba(180,163,154,0.15); color: var(--taupe); }
+  .promise-text-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--charcoal);
+    margin-bottom: 4px;
+  }
+  .promise-text-desc {
+    font-size: 12px;
+    font-weight: 300;
+    color: var(--text-muted);
+    line-height: 1.65;
+  }
+  .promise-quote {
+    margin-top: 40px;
+    padding: 32px 36px;
+    background: var(--warm-white);
+    border-left: 3px solid var(--rose);
+  }
+  .promise-quote p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-style: italic;
+    font-weight: 300;
+    color: var(--charcoal);
+    line-height: 1.6;
+  }
+  .promise-quote cite {
+    display: block;
+    font-size: 11px;
+    font-style: normal;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--taupe);
+    margin-top: 16px;
+  }
+
+  /* ===== SLIDE 8: WHY US ===== */
+  .slide-why {
+    background: var(--warm-white);
+  }
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    margin-top: 40px;
+  }
+  .why-card {
+    padding: 32px 28px;
+    border: 1px solid var(--sand);
+    position: relative;
+    background: var(--cream);
+  }
+  .why-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 56px;
+    font-weight: 300;
+    color: var(--blush);
+    position: absolute;
+    top: 16px;
+    right: 24px;
+    line-height: 1;
+    pointer-events: none;
+  }
+  .why-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--charcoal);
+    margin-bottom: 12px;
+  }
+  .why-desc {
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--text-muted);
+    line-height: 1.75;
+  }
+  .stats-row {
+    display: flex;
+    gap: 32px;
+    margin-top: 32px;
+    padding: 28px 32px;
+    background: var(--charcoal);
+  }
+  .stat-item {
+    flex: 1;
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    font-weight: 300;
+    color: var(--cream);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .stat-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--taupe);
+    text-transform: uppercase;
+  }
+  .stat-sep {
+    width: 1px;
+    background: rgba(255,255,255,0.08);
+  }
+
+  /* ===== SLIDE 9: CTA ===== */
+  .slide-cta {
+    background: var(--charcoal);
+    align-items: center;
+    text-align: center;
+  }
+  .slide-cta::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 50% 60% at 30% 40%, rgba(201,137,122,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 50% at 70% 60%, rgba(196,168,130,0.06) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .slide-cta .brand-mark,
+  .slide-cta .slide-number { color: rgba(255,255,255,0.2); }
+  .cta-eyebrow {
+    font-size: 11px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-bottom: 28px;
+  }
+  .cta-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(42px, 6vw, 72px);
+    font-weight: 300;
+    color: var(--cream);
+    line-height: 1.1;
+    margin-bottom: 24px;
+    max-width: 700px;
+  }
+  .cta-heading em {
+    font-style: italic;
+    color: var(--rose);
+  }
+  .cta-sub {
+    font-size: 15px;
+    font-weight: 300;
+    color: rgba(250,248,244,0.5);
+    margin-bottom: 56px;
+    max-width: 480px;
+    line-height: 1.7;
+  }
+  .cta-contact {
+    display: flex;
+    gap: 48px;
+    justify-content: center;
+    align-items: center;
+  }
+  .cta-contact-item {
+    text-align: center;
+  }
+  .cta-contact-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(250,248,244,0.3);
+    margin-bottom: 6px;
+  }
+  .cta-contact-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--cream);
+  }
+  .cta-contact-value a {
+    color: var(--rose);
+    text-decoration: none;
+  }
+  .cta-sep {
+    width: 1px;
+    height: 40px;
+    background: rgba(255,255,255,0.1);
+  }
+  .cta-tag {
+    margin-top: 56px;
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: rgba(250,248,244,0.2);
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* PRINT / SCROLL */
+  html { scroll-behavior: smooth; }
+
+  /* NAV */
+  .nav-dots {
+    position: fixed;
+    right: 24px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 100;
+  }
+  .nav-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--sand);
+    cursor: pointer;
+    transition: background 0.3s, transform 0.3s;
+    border: none;
+    padding: 0;
+  }
+  .nav-dot:hover, .nav-dot.active {
+    background: var(--rose);
+    transform: scale(1.4);
+  }
+
+  @media print {
+    .nav-dots { display: none; }
+    .slide { page-break-after: always; min-height: 100vh; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV DOTS -->
+<div class="nav-dots">
+  <button class="nav-dot active" onclick="scrollToSlide(0)"></button>
+  <button class="nav-dot" onclick="scrollToSlide(1)"></button>
+  <button class="nav-dot" onclick="scrollToSlide(2)"></button>
+  <button class="nav-dot" onclick="scrollToSlide(3)"></button>
+  <button class="nav-dot" onclick="scrollToSlide(4)"></button>
+  <button class="nav-dot" onclick="scrollToSlide(5)"></button>
+  <button class="nav-dot" onclick="scrollToSlide(6)"></button>
+  <button class="nav-dot" onclick="scrollToSlide(7)"></button>
+  <button class="nav-dot" onclick="scrollToSlide(8)"></button>
+</div>
+
+<!-- ===== SLIDE 1: COVER ===== -->
+<div class="slide slide-cover" id="slide-0">
+  <div class="brand-mark">Reelcraft Studio</div>
+  <div class="slide-number">01 / 09</div>
+
+  <div class="cover-eyebrow">Content Collaboration Proposal</div>
+  <h1 class="cover-title">
+    Aesthetic <em>Dermatology</em><br>Content Strategy
+  </h1>
+  <p class="cover-subtitle">A Done-For-You Visual Content System — We Film, You Glow</p>
+
+  <div class="cover-meta">
+    <div class="cover-meta-item">
+      <span>Prepared by</span>
+      <strong>Yashwand Sai</strong>
+    </div>
+    <div class="cover-dot"></div>
+    <div class="cover-meta-item">
+      <span>Service</span>
+      <strong>Instagram Reels</strong>
+    </div>
+    <div class="cover-dot"></div>
+    <div class="cover-meta-item">
+      <span>Format</span>
+      <strong>Weekly Packages</strong>
+    </div>
+  </div>
+
+  <div class="cover-badge">Cinematographer · DOP · Visual Storyteller — Chennai</div>
+</div>
+
+<!-- ===== SLIDE 2: PROBLEM ===== -->
+<div class="slide slide-problem" id="slide-1">
+  <div class="brand-mark">Reelcraft Studio</div>
+  <div class="slide-number">02 / 09</div>
+
+  <div class="problem-label">The Challenge</div>
+  <h2 class="problem-heading">
+    Your clinic earns <em>trust in person.</em><br>
+    Instagram should do the same.
+  </h2>
+
+  <div class="problem-grid">
+    <div class="problem-item">
+      <div class="problem-item-num">01</div>
+      <div class="problem-item-title">No Time, No Strategy</div>
+      <div class="problem-item-desc">Dermatologists are busy treating patients — not scripting reels. Content falls to whoever has a free hand and a phone.</div>
+    </div>
+    <div class="problem-item">
+      <div class="problem-item-num">02</div>
+      <div class="problem-item-title">Volume Without Value</div>
+      <div class="problem-item-desc">Most clinics post random before/afters and generic tips. The feed looks scattered. Followers don't convert to leads.</div>
+    </div>
+    <div class="problem-item">
+      <div class="problem-item-num">03</div>
+      <div class="problem-item-title">Inconsistent Visual Identity</div>
+      <div class="problem-item-desc">Aesthetic clinics sell trust and transformation. Shaky phone footage and auto-edited reels undercut that brand promise entirely.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 3: SOLUTION ===== -->
+<div class="slide slide-solution" id="slide-2">
+  <div class="brand-mark">Reelcraft Studio</div>
+  <div class="slide-number">03 / 09</div>
+
+  <div class="section-label">The Solution</div>
+  <h2 class="section-heading">
+    We handle <em>everything.</em><br>
+    You stay in your lane.
+  </h2>
+
+  <div class="solution-cols">
+    <div class="solution-left">
+      <p>We are a two-person specialist team — a <strong>Cinematographer with 10+ years in visual storytelling</strong> and a <strong>dedicated editor</strong> — focused exclusively on creating premium short-form video content for aesthetic dermatology clinics in Chennai.</p>
+      <p>We don't manage your Instagram. We <strong>collaborate with you</strong> to build a content pipeline: scripted, shot professionally, edited to platform standards, and captioned for discoverability — all delivered weekly, on schedule.</p>
+      <p>You post it. You own it. We make it impossible to ignore.</p>
+
+      <div class="creator-profile">
+        <div class="creator-profile-label">Your Lead Cinematographer</div>
+        <div class="creator-profile-name">Yashwand Sai — DOP</div>
+        <div class="creator-profile-desc">Former DOP at Behindwoods (2019–2025). 500+ productions. Trained at Muybridge Film School under Master G.P. Krishna, associate of legendary P.C. Sreeram. 200+ independent clients since 2015.</div>
+      </div>
+    </div>
+
+    <div class="solution-right">
+      <div class="solution-card">
+        <div class="solution-card-icon">🎬</div>
+        <div class="solution-card-title">Professional Video Shoot</div>
+        <div class="solution-card-desc">Cinematic lighting, proper framing, and DOP-level production at your clinic — not a smartphone walk-in.</div>
+      </div>
+      <div class="solution-card">
+        <div class="solution-card-icon">✍️</div>
+        <div class="solution-card-title">Screenplay & Scripting</div>
+        <div class="solution-card-desc">Every reel has a hook, a story beat, and a call to action — written before we shoot. Nothing is improvised.</div>
+      </div>
+      <div class="solution-card">
+        <div class="solution-card-icon">✂️</div>
+        <div class="solution-card-title">Precision Reel Edit + Captions</div>
+        <div class="solution-card-desc">Platform-optimised editing with trending audio consideration, pacing, and SEO-aligned captions you can post directly.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 4: HOW IT WORKS ===== -->
+<div class="slide slide-workflow" id="slide-3">
+  <div class="brand-mark">Reelcraft Studio</div>
+  <div class="slide-number">04 / 09</div>
+
+  <div class="section-label">The Process</div>
+  <h2 class="section-heading">
+    From <em>idea</em> to posted reel —<br>
+    a frictionless workflow
+  </h2>
+
+  <div class="workflow-steps">
+    <div class="workflow-step">
+      <div class="step-circle">1</div>
+      <div class="step-title">Content Brief</div>
+      <div class="step-desc">We map the month's topics — treatments, tips, trust-builders — based on your services and patient FAQs.</div>
+    </div>
+    <div class="workflow-step">
+      <div class="step-circle">2</div>
+      <div class="step-title">Screenplay</div>
+      <div class="step-desc">Each reel gets a written script: hook, narrative arc, CTA. You approve before we arrive.</div>
+    </div>
+    <div class="workflow-step">
+      <div class="step-circle">3</div>
+      <div class="step-title">Pro Shoot</div>
+      <div class="step-desc">We come to your clinic. Cinematic setup. Clean audio. Dermatologist-led or voiceover — your choice.</div>
+    </div>
+    <div class="workflow-step">
+      <div class="step-circle">4</div>
+      <div class="step-title">Edit + Caption</div>
+      <div class="step-desc">Fast-paced, platform-tuned edit. Optimised caption with hashtags, hooks, and local SEO terms.</div>
+    </div>
+    <div class="workflow-step">
+      <div class="step-circle">5</div>
+      <div class="step-title">You Post It</div>
+      <div class="step-desc">Delivered to your WhatsApp / Drive. You post on your schedule. Your page. Your voice.</div>
+    </div>
+  </div>
+
+  <div class="workflow-promise">
+    <p>We don't post for you — we make sure <strong>what you post</strong> is always<br>worth watching, saving, and sharing.</p>
+  </div>
+</div>
+
+<!-- ===== SLIDE 5: CONTENT IDEAS ===== -->
+<div class="slide slide-content" id="slide-4">
+  <div class="brand-mark">Reelcraft Studio</div>
+  <div class="slide-number">05 / 09</div>
+
+  <div class="section-label">Content Strategy</div>
+  <h2 class="section-heading">
+    Content that <em>builds</em> trust<br>and <em>attracts</em> patients
+  </h2>
+
+  <div class="content-grid">
+    <div class="content-card">
+      <div class="content-tag">Education</div>
+      <div class="content-title">"What Actually Happens in a HydraFacial?"</div>
+      <div class="content-hook">Hook: "Most people think it's just a facial — it's not."</div>
+      <div class="content-desc">Behind-the-treatment video showing steps, tools, and skin transformation. Builds curiosity and eliminates fear of booking.</div>
+      <div class="content-pills">
+        <div class="pill">Relatability</div><div class="pill">Demystify</div><div class="pill">Book Intent</div>
+      </div>
+    </div>
+
+    <div class="content-card">
+      <div class="content-tag">Trust</div>
+      <div class="content-title">"3 Skincare Myths Your Dermatologist Wants You to Stop Believing"</div>
+      <div class="content-hook">Hook: "That ₹2000 Vitamin C serum isn't working — here's why."</div>
+      <div class="content-desc">Doctor-facing-camera reel. Builds authority, earns saves, and positions the clinic as the honest expert in the city.</div>
+      <div class="content-pills">
+        <div class="pill">Saves</div><div class="pill">Shares</div><div class="pill">Authority</div>
+      </div>
+    </div>
+
+    <div class="content-card">
+      <div class="content-tag">Social Proof</div>
+      <div class="content-title">"She came in with Melasma. This is Week 4."</div>
+      <div class="content-hook">Hook: "She almost gave up after Week 1."</div>
+      <div class="content-desc">Cinematic transformation journey reel. Not just before/after — a story arc that patients emotionally connect with.</div>
+      <div class="content-pills">
+        <div class="pill">Conversion</div><div class="pill">Emotion</div><div class="pill">DM Intent</div>
+      </div>
+    </div>
+
+    <div class="content-card">
+      <div class="content-tag">Relatability</div>
+      <div class="content-title">"Things Dermatologists Wish Patients Would Stop Googling"</div>
+      <div class="content-hook">Hook: "Please stop trusting that Reddit thread."</div>
+      <div class="content-desc">Light, humour-forward reel that makes the doctor feel human and approachable — pulls in new followers through shares.</div>
+      <div class="content-pills">
+        <div class="pill">Reach</div><div class="pill">Shares</div><div class="pill">Followers</div>
+      </div>
+    </div>
+
+    <div class="content-card">
+      <div class="content-tag">Behind the Scenes</div>
+      <div class="content-title">"A Day at [Clinic Name] — What Preparation Looks Like"</div>
+      <div class="content-hook">Hook: "Before your first appointment, this is what we do."</div>
+      <div class="content-desc">Clinic walkthrough, sterilisation, patient prep rituals. Eliminates anxiety for first-time patients — the #1 barrier to booking.</div>
+      <div class="content-pills">
+        <div class="pill">First-Timers</div><div class="pill">Anxiety Removal</div><div class="pill">Booking</div>
+      </div>
+    </div>
+
+    <div class="content-card">
+      <div class="content-tag">Seasonal</div>
+      <div class="content-title">"Your Summer Skin Survival Guide — From a Chennai Dermatologist"</div>
+      <div class="content-hook">Hook: "Chennai summer is not playing. Neither is your skin."</div>
+      <div class="content-desc">Hyper-local content that speaks to the climate your patients actually live in. Searchable, shareable, and deeply relevant.</div>
+      <div class="content-pills">
+        <div class="pill">Local SEO</div><div class="pill">Seasonal</div><div class="pill">Saves</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 6: PACKAGES ===== -->
+<div class="slide slide-packages" id="slide-5">
+  <div class="brand-mark">Reelcraft Studio</div>
+  <div class="slide-number">06 / 09</div>
+
+  <div class="section-label">Packages</div>
+  <h2 class="section-heading">
+    Choose your<br>
+    <em>content cadence</em>
+  </h2>
+
+  <div class="packages-grid">
+
+    <div class="pkg-card">
+      <div class="pkg-badge">Starter</div>
+      <div class="pkg-name">Clarity Pack</div>
+      <div class="pkg-tagline">Weekly 3 Reels — Build your presence</div>
+      <div class="pkg-price">
+        <div class="pkg-price-main"><span class="currency">₹</span>7,500</div>
+        <div class="pkg-price-period">per week &nbsp;·&nbsp; ₹30,000 / month</div>
+      </div>
+      <div class="pkg-divider"></div>
+      <div class="pkg-feature"><div class="pkg-feature-dot"></div><div class="pkg-feature-text"><span class="pkg-highlight">3 professional reels</span> per week</div></div>
+      <div class="pkg-feature"><div class="pkg-feature-dot"></div><div class="pkg-feature-text">Full screenplay per reel (pre-approved)</div></div>
+      <div class="pkg-feature"><div class="pkg-feature-dot"></div><div class="pkg-feature-text">1 shoot session at your clinic</div></div>
+      <div class="pkg-feature"><div class="pkg-feature-dot"></div><div class="pkg-feature-text">Professional edit + colour grade</div></div>
+      <div class="pkg-feature"><div class="pkg-feature-dot"></div><div class="pkg-feature-text">Optimised caption + hashtag set</div></div>
+      <div class="pkg-feature"><div class="pkg-feature-dot"></div><div class="pkg-feature-text">Delivered ready-to-post</div></div>
+    </div>
+
+    <div class="pkg-card featured">
+      <div class="pkg-badge">Most Popular</div>
+      <div class="pkg-name">Authority Pack</div>
+      <div class="pkg-tagline">Weekly 5 Reels — Dominate your niche</div>
+      <div class="pkg-price">
+        <div class="pkg-price-main"><span class="currency">₹</span>12,500</div>
+        <div class="pkg-price-period">per week &nbsp;·&nbsp; ₹50,000 / month</div>
+      </div>
+      <div class="pkg-divider"></div>
+      <div class="pkg-feature"><div class="pkg-feature-dot"></div><div class="pkg-feature-text"><span class="pkg-highlight">5 professional reels</span> per week</div></div>
+      <div class="pkg-feature"><div class="pkg-feature-dot"></div><div class="pkg-feature-text">Monthly content strategy planning call</div></div>
+      <div class="pkg-feature"><div class="pkg-feature-dot"></div><div class="pkg-feature-text">2 shoot sessions per week</div></div>
+      <div class="pkg-feature"><div class="pkg-feature-dot"></div><div class="pkg-feature-text">Mixed formats: edu + trust + BTS</div></div>
+      <div class="pkg-feature"><div class="pkg-feature-dot"></div><div class="pkg-feature-text">Full edit + trend-aligned audio</div></div>
+      <div class="pkg-feature"><div class="pkg-feature-dot"></div><div class="pkg-feature-text">Priority delivery (48hr turnaround)</div></div>
+    </div>
+
+    <div class="pkg-card">
+      <div class="pkg-badge">Enterprise</div>
+      <div class="pkg-name">Glow Pack</div>
+      <div class="pkg-tagline">Monthly 360° — Total content ownership</div>
+      <div class="pkg-price">
+        <div class="pkg-price-main"><span class="currency">₹</span>90,000</div>
+        <div class="pkg-price-period">flat monthly retainer</div>
+      </div>
+      <div class="pkg-divider"></div>
+      <div class="pkg-feature"><div class="pkg-feature-dot"></div><div class="pkg-feature-text"><span class="pkg-highlight">~12–15 reels</span> per month (3–4/week)</div></div>
+      <div class="pkg-feature"><div class="pkg-feature-dot"></div><div class="pkg-feature-text">360° content planning — all formats covered</div></div>
+      <div class="pkg-feature"><div class="pkg-feature-dot"></div><div class="pkg-feature-text">Seasonal campaign concepts included</div></div>
+      <div class="pkg-feature"><div class="pkg-feature-dot"></div><div class="pkg-feature-text">Full screenplay library built over time</div></div>
+      <div class="pkg-feature"><div class="pkg-feature-dot"></div><div class="pkg-feature-text">Dedicated WhatsApp support line</div></div>
+      <div class="pkg-feature"><div class="pkg-feature-dot"></div><div class="pkg-feature-text">Monthly performance review call</div></div>
+    </div>
+  </div>
+
+  <div class="per-reel-note">
+    <p>All packages priced at <strong>₹2,500 per reel</strong> — inclusive of scripting, shoot, edit, and optimised caption. No hidden charges.</p>
+  </div>
+</div>
+
+<!-- ===== SLIDE 7: WHAT WE DO / DON'T ===== -->
+<div class="slide slide-promise" id="slide-6">
+  <div class="brand-mark">Reelcraft Studio</div>
+  <div class="slide-number">07 / 09</div>
+
+  <div class="section-label">Our Collaboration Model</div>
+  <h2 class="section-heading">
+    We <em>create</em> quality.<br>
+    You <em>maintain</em> control.
+  </h2>
+
+  <div class="promise-cols">
+    <div>
+      <div class="promise-col-title">What we deliver</div>
+
+      <div class="promise-item">
+        <div class="promise-icon yes">✓</div>
+        <div>
+          <div class="promise-text-title">Scripted, shot & edited reels</div>
+          <div class="promise-text-desc">Every deliverable is production-grade — cinematographer-shot, not phone-filmed.</div>
+        </div>
+      </div>
+      <div class="promise-item">
+        <div class="promise-icon yes">✓</div>
+        <div>
+          <div class="promise-text-title">Consistent weekly content</div>
+          <div class="promise-text-desc">Your feed never runs dry. You get content on time, every week, without chasing us.</div>
+        </div>
+      </div>
+      <div class="promise-item">
+        <div class="promise-icon yes">✓</div>
+        <div>
+          <div class="promise-text-title">Audience-first storytelling</div>
+          <div class="promise-text-desc">Content your patients relate to, learn from, and share — not vanity metrics, real reach.</div>
+        </div>
+      </div>
+      <div class="promise-item">
+        <div class="promise-icon yes">✓</div>
+        <div>
+          <div class="promise-text-title">Optimised captions & hashtags</div>
+          <div class="promise-text-desc">Every post is discoverable by the right Chennai-based audience looking for your exact services.</div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="promise-col-title">What we don't do</div>
+      <div class="promise-item">
+        <div class="promise-icon no">—</div>
+        <div>
+          <div class="promise-text-title">We don't touch your Instagram</div>
+          <div class="promise-text-desc">Your account stays yours. We deliver files, you decide what posts and when.</div>
+        </div>
+      </div>
+      <div class="promise-item">
+        <div class="promise-icon no">—</div>
+        <div>
+          <div class="promise-text-title">No bulk-post spam strategy</div>
+          <div class="promise-text-desc">We don't believe in 10 random posts for the sake of frequency. Every reel earns its place.</div>
+        </div>
+      </div>
+      <div class="promise-item">
+        <div class="promise-icon no">—</div>
+        <div>
+          <div class="promise-text-title">No generic templates</div>
+          <div class="promise-text-desc">Your clinic's personality and your dermatologist's voice are built into every piece we create.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="promise-quote">
+    <p>"We're not here to flood your feed. We're here to make sure that when someone finds your clinic on Instagram — they stay, they trust, and they book."</p>
+    <cite>Yashwand Sai · Reelcraft Studio, Chennai</cite>
+  </div>
+</div>
+
+<!-- ===== SLIDE 8: WHY US ===== -->
+<div class="slide slide-why" id="slide-7">
+  <div class="brand-mark">Reelcraft Studio</div>
+  <div class="slide-number">08 / 09</div>
+
+  <div class="section-label">Why Reelcraft Studio</div>
+  <h2 class="section-heading">
+    Not a social media agency.<br>
+    A <em>filmmaker</em> who does this.
+  </h2>
+
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-number">01</div>
+      <div class="why-title">Cinematic Credibility</div>
+      <div class="why-desc">10+ years as a DOP. 500+ productions at Behindwoods. We don't just "make reels" — we understand light, composition, and storytelling at a professional film level. That shows in your content.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-number">02</div>
+      <div class="why-title">Aesthetic Niche Focus</div>
+      <div class="why-desc">Skin, beauty, and transformation content demands a specific visual sensitivity. We understand that a HydraFacial reel needs warmth and precision — not just a trending audio slapped on footage.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-number">03</div>
+      <div class="why-title">Solo Creator Agility</div>
+      <div class="why-desc">You're working with the actual filmmaker — not a junior executive. Faster communication, sharper creative judgment, and a personal stake in every deliverable we produce.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-number">04</div>
+      <div class="why-title">Full Pipeline, One Partnership</div>
+      <div class="why-desc">Script → Shoot → Edit → Caption. No coordinating between three vendors. One team, one relationship, one weekly delivery that's ready to post.</div>
+    </div>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-item">
+      <div class="stat-num">10+</div>
+      <div class="stat-label">Years in Film</div>
+    </div>
+    <div class="stat-sep"></div>
+    <div class="stat-item">
+      <div class="stat-num">500+</div>
+      <div class="stat-label">Productions</div>
+    </div>
+    <div class="stat-sep"></div>
+    <div class="stat-item">
+      <div class="stat-num">200+</div>
+      <div class="stat-label">Independent Clients</div>
+    </div>
+    <div class="stat-sep"></div>
+    <div class="stat-item">
+      <div class="stat-num">₹2,500</div>
+      <div class="stat-label">Per Reel</div>
+    </div>
+    <div class="stat-sep"></div>
+    <div class="stat-item">
+      <div class="stat-num">48hr</div>
+      <div class="stat-label">Turnaround</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SLIDE 9: CTA ===== -->
+<div class="slide slide-cta" id="slide-8">
+  <div class="brand-mark">Reelcraft Studio</div>
+  <div class="slide-number">09 / 09</div>
+
+  <div class="cta-eyebrow">Ready to begin?</div>
+  <h2 class="cta-heading">
+    Let's build content your<br>
+    patients <em>actually</em> watch.
+  </h2>
+  <p class="cta-sub">Start with one week. See the quality. Then decide your pace. No long-term lock-in for first-time partners.</p>
+
+  <div class="cta-contact">
+    <div class="cta-contact-item">
+      <div class="cta-contact-label">Call / WhatsApp</div>
+      <div class="cta-contact-value"><a href="tel:+917339081206">+91 73390 81206</a></div>
+    </div>
+    <div class="cta-sep"></div>
+    <div class="cta-contact-item">
+      <div class="cta-contact-label">Instagram</div>
+      <div class="cta-contact-value"><a href="https://www.instagram.com/yashwands" target="_blank">@yashwands</a></div>
+    </div>
+    <div class="cta-sep"></div>
+    <div class="cta-contact-item">
+      <div class="cta-contact-label">Location</div>
+      <div class="cta-contact-value" style="color: rgba(250,248,244,0.7); font-size:16px;">Velachery, Chennai</div>
+    </div>
+  </div>
+
+  <div class="cta-tag">Reelcraft Studio · Aesthetic Dermatology Content · 2025</div>
+</div>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const dots = document.querySelectorAll('.nav-dot');
+
+  function scrollToSlide(i) {
+    slides[i].scrollIntoView({ behavior: 'smooth' });
+  }
+
+  // Update active dot on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const idx = Array.from(slides).indexOf(entry.target);
+        dots.forEach(d => d.classList.remove('active'));
+        if (dots[idx]) dots[idx].classList.add('active');
+      }
+    });
+  }, { threshold: 0.5 });
+
+  slides.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
